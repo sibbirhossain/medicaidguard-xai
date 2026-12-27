@@ -4,10 +4,12 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10 | 3.12](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue.svg)]()
-[![Tests: 43 passing](https://img.shields.io/badge/tests-43%20passing-brightgreen.svg)]()
+[![Tests: 44 passing](https://img.shields.io/badge/tests-44%20passing-brightgreen.svg)]()
 [![Peer-reviewed](https://img.shields.io/badge/published-Frontiers%20in%20CS%20%26%20AI%20(2026)-blueviolet.svg)](https://doi.org/10.32996/jcsts.2026.5.3.4)
 
 **[→ Open the interactive results dashboard](https://sibbirhossain.github.io/medicaidguard-xai/)** — every chart on this page, hoverable, in one scroll.
+
+**[→ Try the alert explorer](https://sibbirhossain.github.io/medicaidguard-xai/demo.html)** — open a synthetic alert and see why it was raised. Nothing to install.
 
 > Alerts are review recommendations, not findings of fraud. Every metric below is produced on **synthetic data with simulated labels** — stated once here, and never quietly dropped further down.
 
@@ -27,28 +29,28 @@ flowchart LR
     F --> G["🎯 Ranked alert<br/>for human review"]
 ```
 
-<img src="assets/charts/problem_scale.png" width="640" alt="Bar chart: Total Medicaid spending FY2024 ($908.80B) vs improper payments FY2025 ($37.39B, 6.12%)"/>
+<img src="assets/charts/problem_scale.png" width="640" alt="Bar chart: estimated Medicaid improper payments, FY2025 ($37.39B, 6.12%) and FY2026 ($46.84B, 7.08%)"/>
 
-Medicaid improper payments hit **$37.39B (6.12%)** in FY2025 against **$908.8B** in total FY2024 spending (CMS). Congress created a second, independent data source to help — EVV, mandated by the 21st Century Cures Act §12006(a) — but joint billing+EVV modeling is essentially absent from the published literature, because the linked data has never been public.
+CMS estimates **$46.84B (7.08%)** in improper federal Medicaid payments for FY2026, up from **$37.39B (6.12%)** in FY2025. Most of it (79.41%) comes from insufficient documentation, and an improper payment is not a finding of fraud. Congress created a second, independent data source to help — EVV, mandated by the 21st Century Cures Act §12006(a) — but published work that models billing and EVV together is limited, because linked data is rarely public. Related work includes a 2026 preprint that analyzes anomalies in de-identified EVV visits ([JMIR Preprints 104583](https://preprints.jmir.org/preprint/104583)).
 
 <details>
 <summary><b>Full source citations for the stats above</b></summary>
 
-CMS, *FY2025 Improper Payments Fact Sheet* (Medicaid: 6.12%, $37.39B); CMS PERM Medicaid state improper payment rates, 2025; Medicaid FY2024 spending (~$908.8B), CMS National Health Expenditure data; Medicaid.gov, *Medicaid & CHIP Enrollment Data Highlights* (66,388,522 Medicaid enrollees, May 2026); 21st Century Cures Act §12006(a) (PCS deadline Jan 2020, HHCS deadline Jan 2023, FMAP penalty up to 1%); U.S. Bureau of Labor Statistics, Occupational Outlook Handbook, *Home Health and Personal Care Aides* (4,677,100 employed 2025; +18% / 847,300 new jobs by 2035 — the largest single US occupation). All figures are external, independently verifiable, publicly reported statistics — none is an output of this project's model or impact simulator.
+CMS, *Fiscal Year 2026 Improper Payments Fact Sheet*, Nov. 16, 2026 (Medicaid: 7.08%, $46.84B; FY2025: 6.12%, $37.39B; 79.41% of FY2026 Medicaid improper payments from insufficient documentation); Medicaid.gov, *Medicaid & CHIP Enrollment Data Highlights* (66,388,522 Medicaid enrollees, May 2026); 21st Century Cures Act §12006(a) (PCS deadline Jan 2020, HHCS deadline Jan 2023, FMAP penalty up to 1%); U.S. Bureau of Labor Statistics, Occupational Outlook Handbook, *Home Health and Personal Care Aides* (4,677,100 employed 2025; +18% / 847,300 new jobs by 2035 — the largest single US occupation). All figures are external, independently verifiable, publicly reported statistics — none is an output of this project's model or impact simulator.
 </details>
 
 ---
 
 ## How this framework closes that gap
 
-Four specific, already-validated mechanisms — each aimed directly at one piece of the problem above:
+Four specific mechanisms, each tested on synthetic data and each aimed directly at one piece of the problem above:
 
-- **🔗 Answers the question the EVV mandate raised.** Quantifies, for the first time in the open literature, what EVV data is worth once modeled jointly with billing: **+0.147 PR-AUC** over the stronger data stream alone. Congress mandated the data in 2016 — this is the open, reproducible answer to what it's worth analytically.
+- **🔗 Answers the question the EVV mandate raised.** Measures, on a synthetic benchmark, what EVV data adds once modeled jointly with billing: **+0.147 PR-AUC** over the stronger data stream alone. Congress mandated the data in 2016; confirming this gain on real records is the next step.
 - **🎯 Turns guesswork into a defensible queue.** At a 2.5% review budget, the benchmark sustains **1.000 precision at 0.641 recall** — a statistically validated way to point a fixed review team at the claims most worth their time, instead of a random or rules-only queue.
 - **🔍 Solves AI's actual adoption blocker here.** Every alert ships with SHAP attributions, plain-language rule evidence, and a disclosed calibration method — addressing the reason ML stalls in appeal-sensitive government decisions: a score nobody can explain to the person it affects.
 - **🧩 A blueprint, not a one-off.** The architecture — transparent rules + calibrated learners + appeal-grade explainability, leakage-tested end to end — carries no Medicaid-specific assumption. It applies to any benefit program built on the same claim-vs-verification structure: Medicare home health, SNAP, unemployment insurance, disability benefits.
 
-> **Why that scale matters.** Medicaid pays out $908.8B a year and already flags $37.39B (6.12%) of it as improper — overseen by a workforce (home care alone: 4.68 million people) that's growing faster than review capacity ever will. The tractable lever isn't more staff; it's a sharper queue. Open-sourcing the first rigorous, reproducible methodology for exactly that lever — rather than leaving each of the 50 states and their vendors to rebuild leakage-safe evaluation infrastructure independently — is where this project's economic case sits: one contribution, reusable everywhere the same structural problem exists. It also fills a specific, underserved corner of AI research: explainable, calibrated, statistically rigorous machine learning for high-stakes, appeal-sensitive government decisions — harder ground than most XAI work targets, with a reproducible open benchmark now sitting where none existed before.
+> **Why that scale matters.** CMS estimates that $46.84B of federal Medicaid payments (7.08%) were improper in FY2026, up from $37.39B (6.12%) a year earlier, and attributes 79.41% of that to insufficient documentation, which is not the same as fraud. Home care alone employs 4.68 million people, and the volume of visits to check keeps growing. The tractable lever isn't more staff; it's a sharper queue. Open-sourcing a rigorous, reproducible methodology for exactly that lever — rather than leaving each of the 50 states and their vendors to rebuild leakage-safe evaluation infrastructure independently — is where this project's economic case sits: one contribution, reusable everywhere the same structural problem exists. It also fills a specific, underserved corner of AI research: explainable, calibrated, statistically rigorous machine learning for high-stakes, appeal-sensitive government decisions — harder ground than most XAI work targets, with a reproducible open benchmark for others to test against.
 
 ---
 
@@ -59,7 +61,7 @@ This sits on two connected pieces of research by the same author — they report
 | | 📄 Peer-reviewed paper | 💻 This repository |
 |---|---|---|
 | Venue | *Frontiers in Computer Science and AI*, 5(3), 35–44 (2026) · [DOI](https://doi.org/10.32996/jcsts.2026.5.3.4) | Open-source, MIT licensed |
-| Scale | 5,410 providers · 500,000+ claims | 45,297 claims · 43,106 EVV events (synthetic) |
+| Scale | 5,410 providers · 558,000+ claims | 45,297 claims · 43,106 EVV events (synthetic) |
 | Features | 17-dimensional | 101 across 5 families |
 | Best model | Random Forest | LightGBM (selected for speed + calibration) |
 | Headline metric | F1 = 0.649 · ROC-AUC = 0.950 | PR-AUC = 0.889 · ROC-AUC = 0.985 |
@@ -214,6 +216,15 @@ An independently-drawn EVV check-out offset was inverting 36% of visit intervals
 
 ## Implementable, not just a paper
 
+**Quickest try** (a few minutes; generates synthetic data, trains, and prints explained alerts):
+
+```bash
+pip install git+https://github.com/sibbirhossain/medicaidguard-xai.git
+medicaidguard demo
+```
+
+**Full reproduction:**
+
 ```bash
 git clone https://github.com/sibbirhossain/medicaidguard-xai.git
 cd medicaidguard-xai
@@ -223,7 +234,7 @@ pip install -r requirements.txt && pip install -e .
 make data         # generate the synthetic dataset
 make train        # train, compare, select, calibrate
 make experiments  # full experiment suite -> reports/tables/
-make test         # 43 tests
+make test         # 44 tests
 ```
 
 Or `make all` end to end (~20 minutes, single CPU core). `make dashboard` → `localhost:8501`; `make api` → `localhost:8000/docs`; `docker compose up --build` runs the full stack; [`notebooks/MedicaidGuard_XAI_Colab.ipynb`](notebooks/MedicaidGuard_XAI_Colab.ipynb) reproduces everything on Colab's free tier with zero local setup.
@@ -249,8 +260,8 @@ Endpoints: `/health` `/metrics` `/alerts` `/alerts/{id}` `/providers/{id}` `/car
 
 ## Potential impact
 
-- **First open, reproducible methodology for joint billing + EVV modeling** — a gap essentially absent from published fraud-detection literature.
-- **Quantified evidence (+0.147 PR-AUC)** that the two data streams the EVV mandate makes possible are worth modeling jointly.
+- **An open, reproducible methodology for joint billing + EVV modeling** — our dataset search found no public dataset linking the two with verified outcomes.
+- **Quantified evidence (+0.147 PR-AUC)** that the two data streams the EVV mandate makes possible are worth modeling jointly, on synthetic data.
 - **A leakage-safe, statistically validated evaluation harness** that resists the field's four most common failure modes.
 - **An equity property, validated directly:** access-correlated signals (missing EVV) are deliberately down-weighted.
 - **A fully reproducible, MIT-licensed pipeline** any state agency, vendor, or researcher can run, audit, or extend.
@@ -330,6 +341,7 @@ See [`CITATION.cff`](CITATION.cff).
 | [`reports/dataset_discovery.md`](reports/dataset_discovery.md) | Full public-dataset search, evaluation, and selection rationale |
 | [`reports/research_report.md`](reports/research_report.md) | Full research report built from the actual results |
 | [`reports/limitations.md`](reports/limitations.md) | Consolidated limitations |
+| [`docs/technical_readme.md`](docs/technical_readme.md) | Longer technical overview with every results table |
 | [`docs/methodology.md`](docs/methodology.md) | Problem formulation, splitting, leakage control, statistics |
 | [`docs/architecture.md`](docs/architecture.md) | Pipeline diagrams and module map |
 | [`docs/data_dictionary.md`](docs/data_dictionary.md) | Every table and field |

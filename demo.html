@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert explorer · MedicaidGuard-XAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9f9f7;--surface:#fff;--ink:#0b0b0b;--ink2:#52514e;--line:#e1e0d9;--accent:#1f66ba;--up:#b9481b;--down:#2a78d6;--sel:#e9f1fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--surface:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--line:#383835;--accent:#7fb2f0;--up:#ee7f52;--down:#5598e7;--sel:#1d2b3d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:auto;padding:28px clamp(16px,4vw,40px) 56px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin-top:18px}
+h2{font-size:1.35rem}
+h3{font-size:1rem;margin:26px 0 8px}
+p{margin:10px 0;max-width:68ch}
+.muted{color:var(--ink2)}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}
+#list{border:1px solid var(--line);border-radius:10px;background:var(--surface);max-height:680px;overflow:auto}
+#list button{display:grid;grid-template-columns:1fr auto;width:100%;min-height:58px;padding:9px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#list button:hover,#list button[aria-pressed=true]{background:var(--sel)}
+#list button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#list small{grid-column:1/-1;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list b{font-variant-numeric:tabular-nums}
+#detail{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:clamp(18px,3vw,30px)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px;margin:20px 0 0}
+dt{color:var(--ink2);font-size:.875rem}dd{margin:0;font-weight:600;font-size:1.1rem}
+ol{margin:0;padding-left:22px}li{margin:7px 0}
+.bar{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 62px;gap:12px;align-items:center;margin:8px 0;font-size:.9rem}
+.bar span:first-child{overflow-wrap:anywhere}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--up)}.bar i.neg{background:var(--down)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#list{max-height:290px}.bar{grid-template-columns:1fr 56px}.bar span:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="./">MedicaidGuard-XAI</a>
+<h1>Why was this claim flagged?</h1>
+<p>Pick an alert to see the evidence a reviewer would get. These 40 alerts are spread evenly through the ranked queue, so they include weaker alerts and some mistakes.</p>
+<p class="muted"><strong>Every record here is synthetic.</strong> No real person, provider or claim appears. An alert is a suggestion to review, not a finding of fraud.</p>
+<div class="grid"><div id="list" aria-label="Alerts"></div><main id="detail" aria-live="polite"></main></div>
+</div>
+<script src="assets/demo_alerts.js"></script>
+<script>
+const A=window.DEMO_ALERTS,L=document.getElementById('list'),D=document.getElementById('detail');
+const pct=p=>p>=.995?'>99%':Math.round(p*100)+'%';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const nice=f=>{const s=f.replace(/_/g,' ').replace(/\bevv\b/g,'EVV').replace(/\babs\b/g,'absolute').replace(/\bdiff\b/g,'difference');return s[0].toUpperCase()+s.slice(1)};
+function show(i){
+  [...L.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const a=A[i];D.replaceChildren(el('h2','Claim '+a.id));
+  const dl=el('dl');
+  [['Estimated probability',pct(a.p)],['Review priority',a.priority[0].toUpperCase()+a.priority.slice(1)],['Service date',a.date],['Hours billed',a.billed.toFixed(2)],['Authorized per day',a.authorized.toFixed(2)]]
+    .forEach(([k,v])=>{const d=el('div');d.append(el('dt',k),el('dd',v));dl.append(d)});
+  D.append(dl,el('h3','What the rules found'));
+  if(a.rules.length){const o=el('ol');a.rules.forEach(r=>o.append(el('li',r.s)));D.append(o)}
+  else D.append(el('p','No rule fired. Only the learned model raised this one, so a reviewer has less to go on.','muted'));
+  D.append(el('h3','What moved the model\u2019s score most'));
+  const m=Math.max(...a.shap.map(s=>Math.abs(s.v)));
+  a.shap.forEach(s=>{const r=el('div',null,'bar'),t=el('span'),b=el('i',null,s.v<0?'neg':'');b.style.width=Math.max(1,100*Math.abs(s.v)/m)+'%';t.append(b);r.append(el('span',nice(s.f)),t,el('span',(s.v>0?'+':'\u2212')+Math.abs(s.v).toFixed(2)));D.append(r)});
+  D.append(el('p','Positive values raised the score and negative values lowered it (SHAP). They describe the model, not anyone\u2019s intent.','muted'));
+  const d=el('details');d.append(el('summary','Was the model right?'),el('p',a.injected?'Yes. The generator planted a suspicious pattern in this claim.':'No. This is a normal synthetic claim that was flagged by mistake, which is why a person reviews every alert.'));D.append(d);
+}
+A.forEach((a,i)=>{const b=el('button');b.type='button';b.append(el('span',a.id),el('b',pct(a.p)),el('small',a.rules[0]?a.rules[0].s:'No rule fired; model only'));b.onclick=()=>{show(i);if(innerWidth<=760)D.scrollIntoView({behavior:'smooth'})};L.append(b)});
+show(0);
+</script>
+</body>
+</html>

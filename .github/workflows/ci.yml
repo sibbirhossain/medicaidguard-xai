@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Block tracked data files outside reports/
+        run: |
+          bad=$(git ls-files '*.parquet' '*.csv' | grep -v '^reports/' || true)
+          if [ -n "$bad" ]; then echo "Tracked data files: $bad"; exit 1; fi
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: ruff check src tests scripts dashboard
+      - run: python -m pytest tests -q
+      - name: End-to-end smoke run on a small synthetic dataset
+        run: |
+          python scripts/generate_data.py --claims 6000
+          python scripts/train.py --skip-stats
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-results-${{ matrix.python-version }}
+          path: reports/results/
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Neither advisory has a fixed release on PyPI yet. See SECURITY.md, and remove
+      # these exceptions once one is published.
+      - run: >
+          pip install pip-audit && pip-audit -r requirements.txt
+          --ignore-vuln CVE-2026-92786
+          --ignore-vuln CVE-2026-137940
