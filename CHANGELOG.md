@@ -11,6 +11,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - GitHub Actions workflow (`.github/workflows/ci.yml`) and `.gitignore`. Both were described in the documentation but missing from the repository.
 - Zenodo metadata (`.zenodo.json`).
 
+### Security
+- Documented two dependency advisories that have no fixed release (`SECURITY.md`).
+
 ### Changed
 - Project files moved from the nested `medicaidguard-xai/` folder to the repository root, so the documented setup steps and links work.
 - Medicaid improper-payment context updated to the CMS FY2026 fact sheet. The previous chart compared a federal improper-payment estimate with total (federal and state) spending; it now compares FY2025 with FY2026.
