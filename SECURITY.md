@@ -33,13 +33,13 @@ It is not hardened for production use against real Protected Health Information.
 
 ### Known dependency advisories
 
-Checked 2026-12-26. Neither had a fixed release at that time, so CI lists them as
+Checked 2026-12-26. Neither had a fixed release on PyPI at that time, so CI lists them as
 explicit exceptions and still fails on any other advisory.
 
 | Advisory | Package | Exposure here |
 |---|---|---|
 | CVE-2026-92786 | lightgbm (through 4.7.0) | Triggered by a crafted model file during SHAP prediction. Load only models you trained yourself. |
-| CVE-2026-137940 | pillow 13.0.0 | Installed through Streamlit. The project does not open user-supplied images. |
+| CVE-2026-137940 | pillow (before 13.1.0) | Installed through Streamlit. The project does not open user-supplied images. Upgrade when 13.1.0 is on PyPI. |
 
 ### If you adapt this for real data
 
