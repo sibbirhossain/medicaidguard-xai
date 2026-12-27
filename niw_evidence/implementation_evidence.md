@@ -7,7 +7,7 @@
 Any reviewer can reproduce every claim below:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/medicaidguard-xai.git
+git clone https://github.com/sibbirhossain/medicaidguard-xai.git
 cd medicaidguard-xai
 pip install -r requirements.txt && pip install -e .
 make all

@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "medicaidguard-xai"
-version = "0.1.0"
+version = "0.2.0"
 description = "Explainable, statistically validated prioritisation of suspicious Medicaid billing and EVV activity"
 readme = "README.md"
 requires-python = ">=3.10"
+authors = [{name = "Md Sibbir Hossain"}]
 license = {text = "MIT"}
 keywords = ["healthcare", "program-integrity", "explainable-ai", "anomaly-detection", "medicaid", "evv"]
 classifiers = [
@@ -22,6 +23,14 @@ dependencies = [
   "fastapi>=0.110", "uvicorn[standard]>=0.27", "pydantic>=2.6",
   "streamlit>=1.32", "plotly>=5.19", "joblib>=1.3", "SQLAlchemy>=2.0",
 ]
+
+[project.scripts]
+medicaidguard = "medicaidguard.cli:main"
+
+[project.urls]
+Homepage = "https://sibbirhossain.github.io/medicaidguard-xai/"
+Repository = "https://github.com/sibbirhossain/medicaidguard-xai"
+Paper = "https://doi.org/10.32996/jcsts.2026.5.3.4"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.3", "mypy>=1.9", "pre-commit>=3.6"]

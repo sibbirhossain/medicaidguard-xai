@@ -9,7 +9,7 @@ table in `reports/` regenerates exactly. `make all` is the whole procedure.
 python scripts/generate_data.py    # synthetic dataset -> data/synthetic/*.parquet
 python scripts/train.py            # model comparison  -> reports/results/
 python scripts/run_experiments.py  # experiment suite  -> reports/tables/
-python -m pytest tests -q          # 43 tests
+python -m pytest tests -q          # 44 tests
 ```
 
 ## What is pinned

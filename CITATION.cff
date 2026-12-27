@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0002-0795-4512"
 repository-code: "https://github.com/sibbirhossain/medicaidguard-xai"
 license: MIT
-version: 0.1.0
-date-released: "2026-09-13"
+version: 0.2.0
+date-released: "2026-12-26"
 keywords:
   - explainable artificial intelligence
   - healthcare program integrity

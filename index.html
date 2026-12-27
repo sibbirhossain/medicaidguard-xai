@@ -274,6 +274,7 @@
       <li><a href="#results">Results</a></li>
       <li><a href="#impact">Impact</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="demo.html">Try it</a></li>
     </ul>
     <a class="gh-link" href="https://github.com/sibbirhossain/medicaidguard-xai" target="_blank" rel="noopener">View on GitHub ↗</a>
   </div>
@@ -285,7 +286,7 @@
   <p class="lede">An open-source framework that fuses Medicaid billing behavior with Electronic Visit Verification (EVV) telemetry into one calibrated, auditable risk score — built to prioritize suspicious activity for human review, and to survive scrutiny when it does.</p>
   <div class="badgebar">
     <span class="badge">MIT licensed</span>
-    <span class="badge">43 tests passing</span>
+    <span class="badge">44 tests passing</span>
     <span class="badge">Peer-reviewed, 2026</span>
     <span class="badge">Reproducible end-to-end</span>
   </div>
@@ -294,7 +295,7 @@
     <div class="stat-tile"><div class="value blue" data-count="0.889" data-decimals="3">0</div><div class="label">PR-AUC, selected model — held-out test window</div></div>
     <div class="stat-tile"><div class="value" data-count="101" data-decimals="0">0</div><div class="label">Engineered features across 5 signal families</div></div>
     <div class="stat-tile"><div class="value" data-count="45297" data-decimals="0" data-format="comma">0</div><div class="label">Synthetic claims validated, linked to 43,106 EVV events</div></div>
-    <div class="stat-tile"><div class="value orange" data-count="37.39" data-decimals="2" data-prefix="$" data-suffix="B">0</div><div class="label">Medicaid improper payments, FY2025 (CMS, 6.12%)</div></div>
+    <div class="stat-tile"><div class="value orange" data-count="46.84" data-decimals="2" data-prefix="$" data-suffix="B">0</div><div class="label">Estimated Medicaid improper payments, FY2026 (CMS, 7.08%)</div></div>
   </div>
 </header>
 
@@ -309,7 +310,7 @@
 
     <div class="chart-card">
       <span class="chart-title">The scale of the integrity problem</span>
-      <span class="chart-sub">CMS National Health Expenditure &amp; PERM data, FY2024–FY2025</span>
+      <span class="chart-sub">Estimated improper federal Medicaid payments. CMS Improper Payments Fact Sheet, Nov. 16, 2026</span>
       <div id="chart-problem-scale"></div>
     </div>
 
@@ -348,13 +349,13 @@
     <div class="section-head">
       <div class="eyebrow">02 · The Solution</div>
       <h2>How this framework closes that gap</h2>
-      <p class="lede">Four specific, already-validated mechanisms — each aimed directly at one piece of the problem above.</p>
+      <p class="lede">Four specific mechanisms, each tested on synthetic data and each aimed directly at one piece of the problem above.</p>
     </div>
 
     <div class="grid-3">
       <div class="card">
         <h3>🔗 Answers the question the EVV mandate raised</h3>
-        <p>Quantifies, for the first time in the open literature, what EVV data is worth once modeled jointly with billing: <b style="color:var(--ink)">+0.147 PR-AUC</b> over the stronger data stream alone. Congress mandated the data in 2016 — this is the open, reproducible answer to what it's worth analytically.</p>
+        <p>Measures, on a synthetic benchmark, what EVV data adds once modeled jointly with billing: <b style="color:var(--ink)">+0.147 PR-AUC</b> over the stronger data stream alone. Congress mandated the data in 2016; confirming this gain on real records is the next step.</p>
       </div>
       <div class="card">
         <h3>🎯 Turns guesswork into a defensible queue</h3>
@@ -371,7 +372,7 @@
     </div>
 
     <div class="disclaimer" style="margin-top:24px; background:color-mix(in srgb, var(--accent) 8%, var(--surface)); border-color:color-mix(in srgb, var(--accent) 25%, var(--border));">
-      <b>Why that scale matters.</b> Medicaid pays out $908.8B a year and already flags $37.39B (6.12%) of it as improper — overseen by a workforce (home care alone: 4.68 million people) that's growing faster than review capacity ever will. The tractable lever isn't more staff; it's a sharper queue. Open-sourcing the first rigorous, reproducible methodology for exactly that lever — rather than leaving each of the 50 states and their vendors to rebuild leakage-safe evaluation infrastructure independently — is where this project's economic case sits: one contribution, reusable everywhere the same structural problem exists. It also fills a specific, underserved corner of AI research: explainable, calibrated, statistically rigorous machine learning for high-stakes, appeal-sensitive government decisions — harder ground than most XAI work targets, with a reproducible open benchmark now sitting where none existed before. See <a href="#impact">Potential Impact</a> below for what this specifically establishes.
+      <b>Why that scale matters.</b> CMS estimates that $46.84B of federal Medicaid payments (7.08%) were improper in FY2026, up from $37.39B (6.12%) a year earlier, and attributes 79.41% of that to insufficient documentation, which is not the same as fraud. Home care alone employs 4.68 million people, and the volume of visits to check keeps growing. The tractable lever isn't more staff; it's a sharper queue. Open-sourcing a rigorous, reproducible methodology for exactly that lever — rather than leaving each of the 50 states and their vendors to rebuild leakage-safe evaluation infrastructure independently — is where this project's economic case sits: one contribution, reusable everywhere the same structural problem exists. It also fills a specific, underserved corner of AI research: explainable, calibrated, statistically rigorous machine learning for high-stakes, appeal-sensitive government decisions — harder ground than most XAI work targets, with a reproducible open benchmark for others to test against. See <a href="#impact">Potential Impact</a> below for what this specifically establishes.
     </div>
   </div>
 </section>
@@ -398,7 +399,7 @@
         </div>
         <div class="card">
           <dl class="kv">
-            <div class="kv-row"><dt>Scale</dt><dd>5,410 providers · 500,000+ claims</dd></div>
+            <div class="kv-row"><dt>Scale</dt><dd>5,410 providers · 558,000+ claims</dd></div>
             <div class="kv-row"><dt>Features</dt><dd>17-dimensional engineered set</dd></div>
             <div class="kv-row"><dt>Best model</dt><dd>Random Forest</dd></div>
             <div class="kv-row"><dt>Performance</dt><dd>F1 = 0.649 · ROC-AUC = 0.950</dd></div>
@@ -412,7 +413,7 @@
       <div class="grid-2">
         <div class="card">
           <h3>MedicaidGuard-XAI — open-source, MIT licensed</h3>
-          <p>The full engineering extension: adds EVV integration, expands the feature space 6×, replaces a single best-model comparison with a nine-model statistically validated benchmark, and ships production infrastructure — API, dashboard, Docker, CI, 43 tests.</p>
+          <p>The full engineering extension: adds EVV integration, expands the feature space 6×, replaces a single best-model comparison with a nine-model statistically validated benchmark, and ships production infrastructure — API, dashboard, Docker, CI, 44 tests.</p>
         </div>
         <div class="card">
           <dl class="kv">
@@ -440,7 +441,7 @@
     <div class="section-head">
       <div class="eyebrow">04 · Results</div>
       <h2>Reported honestly — including where the headline claim didn't hold</h2>
-      <p class="lede">All figures: 45,297 synthetic claims, 101 features, time-based train/validate/test split, seed 20260913. Every number regenerates from <code>make all</code> and is checked in CI.</p>
+      <p class="lede">All figures: 45,297 synthetic claims, 101 features, time-based train/validate/test split, seed 20260913. Every number regenerates from <code>make all</code>.</p>
     </div>
 
     <div class="chiprow" id="hypotheses"></div>
@@ -499,7 +500,7 @@
       <div class="icard"><div class="ie">⚙️</div><div><div class="it">FastAPI backend</div><div class="is">14 typed endpoints — no endpoint changes a claim's status</div></div></div>
       <div class="icard"><div class="ie">📊</div><div><div class="it">Streamlit dashboard</div><div class="is">8-page investigator interface</div></div></div>
       <div class="icard"><div class="ie">🐳</div><div><div class="it">Docker Compose</div><div class="is">Full stack — API + dashboard — in one command</div></div></div>
-      <div class="icard"><div class="ie">✅</div><div><div class="it">43 automated tests</div><div class="is">Leakage, calibration, generator, API, explanation contracts</div></div></div>
+      <div class="icard"><div class="ie">✅</div><div><div class="it">44 automated tests</div><div class="is">Leakage, calibration, generator, API, explanation contracts</div></div></div>
       <div class="icard"><div class="ie">🔁</div><div><div class="it">CI on every push</div><div class="is">GitHub Actions, Python 3.10 + 3.12, lint, test, dependency audit</div></div></div>
       <div class="icard"><div class="ie">📓</div><div><div class="it">One-click Colab</div><div class="is">Full pipeline on free-tier CPU, 10–20 minutes</div></div></div>
     </div>
@@ -518,9 +519,9 @@
 
     <div class="impact-cols">
       <div class="impact-col yes">
-        <h4>Established by this work</h4>
+        <h4>Established by this work, on synthetic data</h4>
         <ul>
-          <li>The first open, reproducible methodology and benchmark for joint billing + EVV modeling — a gap essentially absent from published fraud-detection literature</li>
+          <li>An open, reproducible methodology and benchmark for joint billing + EVV modeling — our dataset search found no public dataset linking the two with verified outcomes</li>
           <li>Quantified evidence (+0.147 PR-AUC) that the two data streams the Cures Act's EVV mandate now makes possible are worth modeling jointly</li>
           <li>A leakage-safe, time-based, statistically validated evaluation harness that resists the field's four most common failure modes</li>
           <li>An equity property, validated directly: access-correlated signals (missing EVV) are deliberately down-weighted so rural or lower-connectivity caregivers aren't systematically over-flagged</li>
@@ -580,7 +581,7 @@
     </div>
 
     <div class="disclaimer">
-      <b>Scope note.</b> Alerts produced by this system are review recommendations, not findings of fraud. Every synthetic-data metric on this page is reproduced by <code>make all</code> in the repository; every external statistic (Medicaid enrollment and spending, improper-payment rates, the EVV mandate, workforce figures) is drawn from CMS/Medicaid.gov, the 21st Century Cures Act, and the Bureau of Labor Statistics, cited at each figure — none is an output of this project's model. Medicaid enrollment: 66,388,522 (Medicaid.gov, May 2026 enrollment data).
+      <b>Scope note.</b> Alerts produced by this system are review recommendations, not findings of fraud. Every synthetic-data metric on this page is reproduced by <code>make all</code> in the repository; every external statistic (Medicaid enrollment, improper-payment rates, the EVV mandate, workforce figures) is drawn from CMS/Medicaid.gov, the 21st Century Cures Act, and the Bureau of Labor Statistics, cited at each figure — none is an output of this project's model. Medicaid enrollment: 66,388,522 (Medicaid.gov, May 2026 enrollment data).
     </div>
   </div>
 </section>
@@ -761,9 +762,9 @@ const SEQ = ["#86b6ef","#6da7ec","#5598e7","#3987e5","#2a78d6","#256abf","#1c5ca
 
 // Problem scale
 hBarChart("chart-problem-scale", [
-  {label:"Total Medicaid spending, FY2024", value:908.8, color:BLUE},
-  {label:"Improper payments, FY2025 (6.12%)", value:37.39, color:ORANGE, highlight:true},
-], {xMax:1000, valueFmt:v=>"$"+fmt(v,2)+"B", tickFmt:v=>"$"+fmt(v,0)+"B", labelW:230, rowH:56, barH:26});
+  {label:"FY2025 (6.12%)", value:37.39, color:BLUE},
+  {label:"FY2026 (7.08%)", value:46.84, color:ORANGE, highlight:true},
+], {xMax:50, valueFmt:v=>"$"+fmt(v,2)+"B", tickFmt:v=>"$"+fmt(v,0)+"B", labelW:230, rowH:56, barH:26});
 
 // Workforce mini chart
 hBarChart("chart-workforce", [

@@ -1,0 +1,30 @@
+{
+  "title": "MedicaidGuard-XAI: An Explainable, Statistically Validated Framework for Prioritizing Suspicious Medicaid Billing and EVV Activity",
+  "upload_type": "software",
+  "version": "0.2.0",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Hossain, Md Sibbir",
+      "orcid": "0009-0002-0795-4512"
+    }
+  ],
+  "description": "<p>Open-source research software that analyzes Medicaid personal-care billing claims together with Electronic Visit Verification (EVV) records and ranks claims for human review, with a plain-language reason for each alert. All reported results use synthetic data with simulated labels. They do not measure real-world fraud detection, and alerts are review recommendations, not findings of fraud.</p>",
+  "keywords": [
+    "explainable artificial intelligence",
+    "healthcare program integrity",
+    "electronic visit verification",
+    "Medicaid",
+    "anomaly detection",
+    "synthetic data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.32996/jcsts.2026.5.3.4",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ]
+}

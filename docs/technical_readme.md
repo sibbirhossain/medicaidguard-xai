@@ -176,7 +176,7 @@ pip install -r requirements.txt && pip install -e .
 make data         # generate the synthetic dataset
 make train        # train, compare, select, calibrate
 make experiments  # full experiment suite -> reports/tables/
-make test         # 43 tests
+make test         # 44 tests
 ```
 
 Or: `make all`.

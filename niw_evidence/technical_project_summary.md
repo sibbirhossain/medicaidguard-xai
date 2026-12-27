@@ -2,7 +2,7 @@
 
 **Project:** MedicaidGuard-XAI
 **Author:** Md Sibbir Hossain · ORCID 0009-0002-0795-4512
-**Repository:** https://github.com/YOUR-USERNAME/medicaidguard-xai
+**Repository:** https://github.com/sibbirhossain/medicaidguard-xai
 **License:** MIT
 
 > **These are technical supporting materials, not legal advice.** They describe
